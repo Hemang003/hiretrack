@@ -1,0 +1,15 @@
+{
+  "name": "hiretrack-weekly-digest",
+  "version": "1.0.0",
+  "description": "HireTrack weekly digest + due-reminders Lambda. Scheduled by EventBridge.",
+  "author": "Hemang Parmar",
+  "license": "MIT",
+  "main": "weekly_digest.js",
+  "scripts": {
+    "build": "zip -r weekly_digest.zip weekly_digest.js node_modules package.json"
+  },
+  "dependencies": {
+    "@aws-sdk/client-ses": "^3.658.1",
+    "pg": "^8.13.0"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "//": "Copyright (c) 2026 Hemang Parmar — CloudWatch Agent config for HireTrack EC2 hosts.",
+  "agent": {
+    "metrics_collection_interval": 60,
+    "run_as_user": "root"
+  },
+  "logs": {
+    "logs_collected": {
+      "files": {
+        "collect_list": [
+          {
+            "file_path": "/var/lib/docker/containers/*/*-json.log",
+            "log_group_name": "/hiretrack/backend",
+            "log_stream_name": "{instance_id}/{ip_address}",
+            "timestamp_format": "%Y-%m-%dT%H:%M:%S.%fZ"
+          },
+          {
+            "file_path": "/var/log/nginx/access.log",
+            "log_group_name": "/hiretrack/frontend",
+            "log_stream_name": "{instance_id}-access"
+          },
+          {
+            "file_path": "/var/log/nginx/error.log",
+            "log_group_name": "/hiretrack/frontend",
+            "log_stream_name": "{instance_id}-error"
+          }
+        ]
+      }
+    }
+  },
+  "metrics": {
+    "namespace": "HireTrack/EC2",
+    "metrics_collected": {
+      "mem": { "measurement": ["mem_used_percent"] },
+      "disk": {
+        "resources": ["/"],
+        "measurement": ["used_percent"],
+        "drop_device": true
+      },
+      "cpu": {
+        "totalcpu": true,
+        "measurement": ["cpu_usage_active", "cpu_usage_idle"]
+      }
+    },
+    "append_dimensions": {
+      "InstanceId": "${aws:InstanceId}"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# Copyright (c) 2026 Hemang Parmar
+# HireTrack — systemd unit. Manages the production docker compose stack as a service.
+# Install: /etc/systemd/system/hiretrack.service
+# Enable:  sudo systemctl enable --now hiretrack
+
+[Unit]
+Description=HireTrack production stack (frontend + backend via docker compose)
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/hiretrack
+EnvironmentFile=/etc/hiretrack/.env.production
+ExecStart=/usr/bin/docker compose -f /opt/hiretrack/docker-compose.yml up -d
+ExecStop=/usr/bin/docker compose -f /opt/hiretrack/docker-compose.yml down
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target

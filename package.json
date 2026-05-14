@@ -1,0 +1,17 @@
+{
+  "name": "hiretrack",
+  "private": true,
+  "version": "1.0.0",
+  "description": "HireTrack — Smart Job Application Tracker. Track every application. Understand every opportunity. Land faster.",
+  "author": "Hemang Parmar",
+  "license": "MIT",
+  "scripts": {
+    "dev": "docker compose up --build",
+    "down": "docker compose down",
+    "logs": "docker compose logs -f",
+    "install:all": "(cd backend && npm install) && (cd frontend && npm install)",
+    "lint": "(cd backend && npm run lint) && (cd frontend && npm run lint)",
+    "test": "(cd backend && npm test) && (cd frontend && npm test)",
+    "build": "(cd backend && npm run build) && (cd frontend && npm run build)"
+  }
+}
