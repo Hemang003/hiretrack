@@ -32,6 +32,31 @@ GitHub Actions CI/CD pipeline.
 
 ---
 
+## Screenshots
+
+A quick visual tour through the app.
+
+### Sign in
+![Login page](docs/screenshots/01-login.png)
+
+### Dashboard — momentum at a glance
+![Dashboard, stats and weekly trend](docs/screenshots/02-dashboard-1.png)
+![Dashboard, top companies and activity feed](docs/screenshots/03-dashboard-2.png)
+
+### Board — every application in one pipeline
+![Kanban board with drag-and-drop across six stages](docs/screenshots/04-board.png)
+
+### AI tools — resume match, cover letter, interview prep
+![AI tools page](docs/screenshots/05-ai-tools.png)
+
+### Documents vault
+![Documents page with resume and cover-letter management](docs/screenshots/06-documents.png)
+
+### Settings
+![Settings page with profile, weekly goal, theme, account](docs/screenshots/07-settings.png)
+
+---
+
 ## Features
 
 ### Core workflow
